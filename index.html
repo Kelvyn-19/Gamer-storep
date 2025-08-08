@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Gamer12</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/scrollreveal"></script>
+</head>
+<body>
+    <header>
+        <h1>Tienda Gamer12</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Productos</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </nav>
+        <button id="toggleTheme">Modo oscuro</button>
+    </header>
+
+    <main>
+        <section class="productos">
+            <article class="producto">
+                <img src="https://m.media-amazon.com/images/I/81GrCeuCzxL.__AC_SY300_SX300_QL70_FMwebp_.jpg" alt="Laptop ASUS ROG Strix G16">
+                <h2>ASUS ROG Strix G16</h2>
+                <p>Intel Core i7, 16GB RAM, RTX 4060, 1TB SSD</p>
+                <p>US$1,244.78</p>
+                <button class="add-to-cart">Añadir al carrito</button>
+            </article>
+
+            <article class="producto">
+                <img src="https://m.media-amazon.com/images/I/81kxce-AlLL.__AC_SX300_SY300_QL70_FMwebp_.jpg" alt="Asus TUF Gaming A15">
+                <h2>ASUS TUF Gaming A15</h2>
+                <p>Ryzen 5, RTX 2050, 8GB RAM, 512GB SSD</p>
+                <p>US$696.68</p>
+                <button class="add-to-cart">Añadir al carrito</button>
+            </article>
+
+            <article class="producto">
+                <img src="https://m.media-amazon.com/images/I/711henYr1yL.__AC_SX300_SY300_QL70_FMwebp_.jpg" alt="Monitor Gaming">
+                <h2>Monitor 34" Ultrawide Curvo</h2>
+                <p>UWQHD (3440x1440), 144Hz, 21:9</p>
+                <p>US$199.99</p>
+                <button class="add-to-cart">Añadir al carrito</button>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>Carrito: <span id="cart-count">0</span> producto(s)</p>
+        <p>&copy; 2025 Tienda Online</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Animación al cargar productos
+        const productos = document.querySelectorAll('.producto');
+        window.addEventListener('load', () => {
+            productos.forEach((producto, index) => {
+                setTimeout(() => {
+                    producto.classList.add('visible');
+                }, 200 * index);
+            });
+        });
+
+        // Añadir al carrito
+        let cartCount = 0;
+        const botones = document.querySelectorAll('.add-to-cart');
+        const cartCounter = document.getElementById('cart-count');
+
+        botones.forEach(boton => {
+            boton.addEventListener('click', () => {
+                cartCount++;
+                cartCounter.textContent = cartCount;
+                boton.textContent = "¡Añadido!";
+                setTimeout(() => boton.textContent = "Añadir al carrito", 1500);
+            });
+        });
+
+        // Modo claro/oscuro
+        const toggleThemeBtn = document.getElementById('toggleTheme');
+        let darkMode = false;
+        toggleThemeBtn.addEventListener('click', () => {
+            darkMode = !darkMode;
+            if (darkMode) {
+                document.documentElement.style.setProperty('--bg', '#111');
+                document.documentElement.style.setProperty('--text', '#f8f8f8');
+                document.documentElement.style.setProperty('--primary', '#222');
+                toggleThemeBtn.textContent = "Modo claro";
+            } else {
+                document.documentElement.style.setProperty('--bg', '#ffffff');
+                document.documentElement.style.setProperty('--text', '#000000');
+                document.documentElement.style.setProperty('--primary', '#333');
+                toggleThemeBtn.textContent = "Modo oscuro";
+            }
+        });
+
+        // ScrollReveal para animar productos
+        ScrollReveal().reveal('.producto', {
+            duration: 1000,
+            distance: '50px',
+            easing: 'ease-in-out',
+            opacity: 0,
+            scale: 0.9,
+            interval: 200 // Intervalo entre animaciones
+        });
+    </script>
+</body>
+</html>
